@@ -1,0 +1,22 @@
+-- Users table for login/signup
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL
+);
+
+-- Second hand cars table for storing car listings
+CREATE TABLE IF NOT EXISTS second_hand_cars (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    make VARCHAR(50) NOT NULL,
+    model VARCHAR(50) NOT NULL,
+    year INT NOT NULL,
+    km_driven INT NOT NULL,
+    price DECIMAL(12,2) NOT NULL,
+    location VARCHAR(100) NOT NULL,
+    fuel_type VARCHAR(20) NOT NULL,
+    transmission VARCHAR(20) NOT NULL,
+    owner_number VARCHAR(20) NOT NULL,
+    car_type VARCHAR(20), -- Optional: for filtering by car type (Hatchback, Sedan, etc.)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
